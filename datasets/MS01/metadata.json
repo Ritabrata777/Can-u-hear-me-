@@ -1,0 +1,40 @@
+{
+  "source": "simulation",
+  "seed": 1729,
+  "sample_rate": 8000,
+  "samples": 16000,
+  "observation_bits": 12,
+  "views": {
+    "clean": null,
+    "white_10": [
+      "white",
+      10
+    ],
+    "white_00": [
+      "white",
+      0
+    ],
+    "white_20": [
+      "white",
+      20
+    ],
+    "colored_10": [
+      "colored",
+      10
+    ]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "source_sha256": "6bb430546e3de454546cbf509db5fc61d06cec8b510bbdb65b6eb7381b861972",
+    "versions": {
+      "numpy": "2.4.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "threadpoolctl": "3.6.0",
+      "fastapi": "0.135.1",
+      "matplotlib": "3.10.8",
+      "pydantic": "2.12.5"
+    }
+  }
+}
