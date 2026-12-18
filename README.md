@@ -2,7 +2,13 @@
 
 A local workstation for signal processing, synthetic classification and privacy experiments. Compare what a representation retains about a useful event and what it exposes about an unrelated generated attribute.
 
-**Status · source prototype, unverified.** The application has not been installed, built, started or tested as part of this delivery. No experimental outcomes are included. Dependency ranges are provisional. [RESEARCH.md](RESEARCH.md) describes the implemented method. [can_u_hear_me_research_plan.md](can_u_hear_me_research_plan.md) preserves the initial proposal.
+**Local research prototype.** Explore the optical mouse in a scroll-driven 3D introduction, inspect signals in the lab or run the synthetic classification study. The mouse is an illustration. Reduced motion and browsers without WebGL use a static image.
+
+## What survived a 50 ms summary?
+
+Across three generator seeds, logistic regression counted bursts with 100% balanced accuracy using 40 RMS values per clip. Frequency-band accuracy fell from 100% with pooled spectra to 50.0% through 55.0% with RMS. Each run used 180 held-out synthetic families. These measurements cannot establish privacy for real recordings.
+
+[Results and uncertainty](RESEARCH.md#reference-results) · [Machine-readable scores](benchmark.json) · [Original proposal](can_u_hear_me_research_plan.md)
 
 ## Research figures
 
@@ -18,13 +24,15 @@ Prerequisites are Python 3.11 with venv, Node.js 22.12 or newer and npm. Run the
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location web
-npm.cmd install
+npm.cmd ci
 npm.cmd run build
 Set-Location ..
 .\.venv\Scripts\python.exe -m uvicorn can_u_hear_me.api:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
 Open [can u hear me?](http://127.0.0.1:8000). [REST documentation](http://127.0.0.1:8000/docs) and [OpenAPI JSON](http://127.0.0.1:8000/openapi.json) use the same port. The interactive API documentation may request external Swagger assets. The bundled dashboard uses local assets. Stop the server with Ctrl+C. Allow an active study to finish or cancel it first.
+
+After setup, double-click `RunFrontend.cmd` on Windows to start the built app and open it in your browser. Keep the terminal open while working.
 
 For frontend development, leave the backend running and use a second terminal in `web` with `npm.cmd run dev`. Open [the development UI](http://127.0.0.1:5173). Vite proxies REST and WebSocket traffic. The backend checks for `web/dist` at startup. Restart after the first frontend build if the root URL returns 404.
 
@@ -33,7 +41,7 @@ For frontend development, leave the backend running and use a second terminal in
 1. Open **Signal laboratory**. Choose a burst or tone, configure noise, bit depth and filter, then select **Analyze signal**. Change one parameter and analyze again. The trace compares the observed input and filtered output. Synthetic SNR and RMSE use the clean reference.
 2. For approved files, select **Consented WAV**. Enter an opaque code containing letters, digits or underscores, permission expiry and affirmation. Use integer PCM, mono or stereo, 8 to 48 kHz, at least 256 samples, at most 60 seconds and 20 MiB. Stereo channels are averaged. Review the plots and clear the file and plots when finished.
 3. Open **Experiments & privacy**. The study uses its own fixed burst generator and independent controls. Export the split manifest to inspect assignments. Select **Train and evaluate** to generate the dataset and fit the models. Signal lab settings and imported files cannot enter this job.
-4. Review paired differences, diagnostic models and confusion matrices. Select a task and representation to change the validation plot. Use **Download HTML report** or **Export JSON**. Reopen a run from history after switching tabs or refreshing.
+4. Review paired differences, diagnostic models and confusion matrices. Select a task and representation to change the validation plot. Use **Export scores CSV** for one row per task and representation, **Download HTML report** for plots or **Export JSON** for the full run. CSV accuracies are fractions from 0 to 1. Reopen a run from history after switching tabs or refreshing.
 5. If a run appears busy, refresh history and open the active entry. Cancellation takes effect at the next progress checkpoint. Closing the browser leaves a submitted experiment active.
 
 ## Included datasets
@@ -61,7 +69,7 @@ The two arrays, `clean.npy` and `observed.npy`, each have shape (1200, 16000). R
 | can_u_hear_me/store.py | SQLite persistence and state transitions |
 | can_u_hear_me/api.py | Loopback API, background job scheduling, status events and UI hosting |
 | can_u_hear_me/report.py | Self-contained HTML including embedded PNG and run data |
-| web/src | React, TypeScript, Recharts, Canvas and Tailwind interface |
+| web/src | React, TypeScript, Three.js, GSAP, SVG and Canvas interface |
 | tests/test_lab.py | Numerical fixtures, API and storage checks, opt-in full study |
 
 The backend uses SciPy for audio and NumPy for tables of fixed-size features. Scikit-learn provides interpretable baselines and a tree comparison. PyTorch, librosa, pandas and a database ORM are unnecessary for these tasks and are deferred. PostgreSQL would require a new storage adapter, migrations and concurrency testing.
@@ -96,7 +104,7 @@ Use one trusted local user and one Uvicorn worker. Startup marks interrupted run
 
 Uploads are processed in memory with no intentional database or file persistence. Consent is self-attested. Keep permission records separately. The browser receives plots and samples which may be sensitive. Permission expiry is checked at submission, so clear the view manually before permission ends. Browser state, OS swap, screenshots and external logs are outside the deletion guarantee. No microphone, mouse monitoring, identity inference or real speech recovery is implemented.
 
-## Verification when ready
+## Verification
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -111,11 +119,11 @@ Set-Location ..
 
 Also check an invalid WAV, zero input, mobile layout, cancellation, reload, offline report rendering and agreement between JSON and displayed values. Record actual failures and warnings. No browser automation suite is bundled.
 
-For a reproducible release, save the resolved Python environment with `python -m pip freeze` from the activated environment, retain the generated npm lockfile and use npm ci for subsequent installs. Archive the source, run JSON, exact environment, test evidence and warnings together. No verified lockfiles ship with this unexecuted version.
+For a reproducible release, save the resolved Python environment with `python -m pip freeze` from the activated environment, retain the generated npm lockfile and use npm ci for subsequent installs. Archive the source, run JSON, exact environment, test evidence and warnings together.
 
 ## Troubleshooting
 
-* **No graphs**. Submit an analysis. Check server connectivity and filter bounds. The dashboard starts empty by design.
+* **No graphs**. Submit an analysis. Check server connectivity and filter bounds. The synthetic example loads when the lab enters view.
 * **422**. Check sample format, consent fields, band edges or JSON schema. Floating point WAV and compressed files are unsupported.
 * **High CPU**. The spectrum model uses 2,580 features. Run one study at a time. Runtime and memory are unbenchmarked.
 * **No progress events**. Use the documented host and port. Reopen history for authoritative state.

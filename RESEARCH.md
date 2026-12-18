@@ -1,8 +1,8 @@
 # can u hear me? | Experimental protocol and interpretation
 
-**Protocol CUHM 0.1 · Synthetic benchmark · Descriptive training figures only**
+**Protocol CUHM 0.1 · Synthetic benchmark**
 
-The classifier study remains unexecuted. The figures below describe the released training signals. No fitted model performance or independent validation is claimed.
+The [reference results](#reference-results) report held-out classification. The descriptive figures use training examples only.
 
 ## 1. Research question
 
@@ -125,11 +125,21 @@ The output spectrogram uses the first ten seconds at most, a 256 sample periodic
 2. Confirm 1,200 unique IDs and disjoint split membership. Confirm all six strata and check for clipping imbalance. Repeat the same configuration and compare split hashes and predictions before changing conditions.
 3. Inspect dummy, shuffled and tree scores. Review validation curves and convergence. Report negative effects, anomalous controls, ties and excluded runs with reasons.
 4. Export HTML and JSON. Confirm the report configuration matches the intended run. Recompute confusion matrices from test rows and predictions. Archive original files unchanged.
-5. Report the following fields for each run. Blank cells indicate pending measurements.
+5. Use **Export scores CSV** to compare the six task and representation combinations in a spreadsheet.
 
-| Run ID | Seed | Noise / bits | Count Δ and interval | Band Δ and interval | Controls | Interpretation |
-| --- | --- | --- | --- | --- | --- | --- |
-| Pending | 1729 | White, 10 dB, 12 bits | | | | |
+## Reference results
+
+Run `python reproduce.py` from the repository root with the Python dependencies installed. This regenerates [benchmark.json](benchmark.json) without using the app database. The file includes model scores, control scores, confusion matrices, configuration, split digests and package versions. It omits individual predictions and family manifests.
+
+Each row uses white noise at 10 dB and 12-bit quantization. Each seed generates its own 840 training, 180 validation and 180 test families. Values are test balanced accuracy for logistic regression. Differences compare 50 ms RMS with pooled spectra in percentage points. Brackets show 95% paired bootstrap intervals conditional on the fitted models.
+
+| Seed | Count, spectrum | Count, RMS | Band, spectrum | Band, RMS | Count difference | Band difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1729 | 99.44% | 100% | 100% | 50.00% | +0.56 [0.00, 1.67] | −50.00 [−56.67, −42.78] |
+| 1730 | 98.89% | 100% | 100% | 54.44% | +1.11 [0.00, 2.78] | −45.56 [−52.22, −37.78] |
+| 1731 | 99.44% | 100% | 100% | 55.00% | +0.56 [0.00, 1.67] | −45.00 [−51.67, −37.78] |
+
+Extra Trees also counted every burst correctly with RMS and scored 48.3% to 53.9% on band. Some shuffled-label count controls reached 45% versus 33.3% chance. Investigate those deviations with repeated permutations before drawing stronger conclusions. These experiments measure two generated labels under one noise condition. They establish no guarantee about other classifiers, human speech or real hardware.
 
 ## 8. Ethics and data governance
 
