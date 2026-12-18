@@ -1,0 +1,439 @@
+/* Keep a vertical page swipe available while inspecting a trace by touch. */
+.scope {
+  touch-action: pan-y pinch-zoom;
+}
+@media (pointer: coarse) {
+  nav a,
+  .brand,
+  .scroll,
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  button,
+  select,
+  input:not([type='checkbox']),
+  .exports a {
+    min-height: 44px;
+  }
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+  }
+  .layout input,
+  .layout select {
+    font-size: 16px;
+  }
+}
+
+/* One portrait panel, including mobile browser chrome. */
+@media (min-width: 480px) and (max-width: 599px) and (orientation: portrait) {
+  .opening {
+    top: max(72px, 12%);
+  }
+  h1 {
+    font-size: 11.3vw;
+    white-space: nowrap;
+  }
+  .rail {
+    top: 74%;
+    font-size: 9px;
+  }
+  .heroFoot {
+    gap: 5px;
+    bottom: 3%;
+  }
+  .heroFoot > div {
+    font-size: 16px;
+    width: 24em;
+  }
+  .heroFoot p {
+    display: block;
+    width: 34em;
+    max-width: 80vw;
+  }
+  .cinematic .mouse {
+    top: 4%;
+    height: 90%;
+  }
+  .shadow {
+    top: 70%;
+  }
+}
+
+/* Book mode. Compute columns from the physical edges, including asymmetric panes. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --pad: 2.4vw;
+    --bar: 62px;
+    --left-end: env(viewport-segment-right 0 0, 48vw);
+    --right-start: env(viewport-segment-left 1 0, 52vw);
+    --left-pane: calc(var(--left-end) - 2 * var(--pad));
+    --right-pane: calc(100vw - var(--right-start) - 2 * var(--pad));
+    --gutter: calc(var(--right-start) - var(--left-end) + 2 * var(--pad));
+    --panes: minmax(0, var(--left-pane)) minmax(0, var(--right-pane));
+  }
+  header .mono {
+    display: none;
+  }
+  nav {
+    position: static;
+    transform: none;
+    width: var(--right-pane);
+    justify-content: space-between;
+    gap: 0;
+    font-size: clamp(11px, 1.25vw, 16px);
+  }
+  .brand {
+    font-size: 20px;
+    gap: 10px;
+  }
+  .opening,
+  .heroFoot,
+  .reveal {
+    left: var(--pad);
+    width: var(--left-pane);
+    text-align: left;
+    right: auto;
+  }
+  .opening {
+    top: 22%;
+  }
+  .eyebrow {
+    font-size: clamp(9px, 1vw, 12px);
+  }
+  h1 {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: min(9vw, 15svh);
+    line-height: 0.91;
+    margin: 0;
+  }
+  .stage .mouse,
+  .stage .poster {
+    left: var(--right-start);
+    width: calc(100% - var(--right-start));
+  }
+  .stage .poster {
+    object-fit: cover;
+    object-position: center;
+  }
+  .wave {
+    z-index: -1;
+  }
+  .shadow {
+    left: calc(var(--right-start) + 5vw);
+    width: 38vw;
+    top: 73%;
+  }
+  .rail {
+    top: auto;
+    bottom: 6%;
+    left: calc(var(--right-start) + var(--pad));
+    font-size: clamp(8px, 1vw, 11px);
+  }
+  .heroFoot {
+    display: grid;
+    gap: 14px;
+    bottom: 5%;
+    align-items: start;
+  }
+  .heroFoot > div {
+    width: 100%;
+    font-size: clamp(17px, 2.1vw, 28px);
+  }
+  .heroFoot p {
+    display: block;
+    width: 95%;
+    font-size: 14px;
+  }
+  .scroll {
+    order: 1;
+    position: static;
+    transform: none;
+    font-size: 11px;
+    gap: 10px;
+  }
+  .reveal {
+    place-content: center start;
+  }
+  .reveal h2 {
+    font-size: 6.9vw;
+  }
+  article,
+  footer {
+    padding-inline: var(--pad);
+  }
+  .title,
+  #research .title {
+    max-width: var(--left-pane);
+    font-size: 4.2vw;
+    margin: 0 0 3vw;
+  }
+  .layout,
+  .intro,
+  .method,
+  #research,
+  #figures,
+  footer {
+    display: grid;
+    grid-template-columns: var(--panes);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .label,
+  .layout,
+  footer .label {
+    grid-column: 1/-1;
+  }
+  #research .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .diagram {
+    width: 100%;
+  }
+  .diagram figcaption {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .layout {
+    background: transparent;
+  }
+  .layout > * {
+    background: #101011;
+  }
+  .layout > :first-child {
+    position: sticky;
+    top: var(--bar);
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
+    border: 0;
+    scrollbar-width: none;
+  }
+  .layout .sidebar section {
+    max-height: none;
+    overflow: visible;
+  }
+  .layout form,
+  .layout fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  .layout
+    :is(
+      fieldset,
+      form h2,
+      form p,
+      form button,
+      form .pair,
+      form small,
+      form select[aria-label='Signal source'],
+      form label:has(input[type='checkbox']),
+      form input[type='file']
+    ) {
+    grid-column: 1/-1;
+  }
+  .layout :is(form, section) {
+    padding: 1.6vw;
+  }
+  .layout h2 small {
+    display: block;
+    margin-left: 0;
+  }
+  .layout .split div {
+    min-width: 0;
+    flex: auto;
+    font-size: 11px;
+  }
+  .layout .split div:first-child {
+    flex: 1 0 38%;
+  }
+  .layout .split div:nth-child(2) {
+    min-width: 90px;
+  }
+  .layout .split div:last-child {
+    min-width: 58px;
+  }
+  .gallery,
+  #figures figcaption,
+  .links {
+    flex-direction: column;
+    align-items: start;
+  }
+  .gallery {
+    gap: 12px;
+    align-self: center;
+  }
+  .plate img {
+    height: auto;
+  }
+  dialog {
+    margin: auto var(--pad) auto auto;
+    width: var(--right-pane);
+    max-height: 90dvh;
+  }
+  .links a:last-child {
+    margin: 0;
+  }
+  footer strong {
+    font-size: 5.5vw;
+    align-self: center;
+  }
+}
+@media (horizontal-viewport-segments: 2) and (max-height: 620px) {
+  .opening {
+    top: 16%;
+  }
+  h1 {
+    font-size: min(8.5vw, 13svh);
+  }
+  .heroFoot {
+    gap: 5px;
+  }
+  .heroFoot p {
+    font-size: 12px;
+  }
+}
+
+/* Tabletop mode. Leave the horizontal hinge clear in the pinned scene.
+   The control panel sticks above the hinge as the readings scroll below. */
+@media (vertical-viewport-segments: 2) {
+  :root {
+    --upper: env(viewport-segment-height 0 0, 48svh);
+    --lower-start: env(viewport-segment-top 0 1, 52svh);
+    --lower: calc(100dvh - var(--lower-start));
+    --bar: 60px;
+  }
+  .opening {
+    top: calc(var(--upper) * 0.29);
+  }
+  h1 {
+    white-space: nowrap;
+    font-size: 11vw;
+  }
+  .heroFoot {
+    top: calc(var(--upper) * 0.61);
+    bottom: auto;
+    display: grid;
+    gap: 10px;
+  }
+  .heroFoot > div,
+  .heroFoot p {
+    width: 70vw;
+    max-width: 70vw;
+  }
+  .scroll {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .stage .mouse,
+  .stage .poster {
+    top: var(--lower-start);
+    height: var(--lower);
+  }
+  .rail {
+    top: calc(var(--lower-start) + 12px);
+  }
+  .shadow {
+    top: calc(var(--lower-start) + var(--lower) * 0.78);
+    height: 5%;
+  }
+  .reveal {
+    height: var(--upper);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layout > :first-child {
+    position: sticky;
+    top: var(--bar);
+    z-index: 2;
+    background: #101011;
+    height: calc(var(--lower-start) - var(--bar));
+    overflow: auto;
+    border: 0;
+    border-bottom: calc(var(--lower-start) - var(--upper)) solid var(--ink);
+    scrollbar-width: none;
+  }
+  .layout .sidebar section {
+    max-height: none;
+    overflow: visible;
+  }
+  .layout > :last-child {
+    scroll-margin-top: var(--lower-start);
+  }
+  .layout > :last-child :is(button, a, select, .scope) {
+    scroll-margin-top: calc(var(--lower-start) - var(--bar) + 8px);
+  }
+  .plot,
+  .heat {
+    height: min(24vw, 40dvh, calc(var(--lower) * 0.47));
+  }
+  dialog {
+    top: var(--lower-start);
+    bottom: 0;
+    margin: auto;
+    max-height: calc(var(--lower) - 24px);
+  }
+}
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  .layout fieldset > .pair {
+    display: contents;
+  }
+  .layout fieldset {
+    gap: 10px 16px;
+  }
+  .layout fieldset > label:has(input[name='seed']) {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .layout fieldset > label:has(input[name='bits']) {
+    grid-column: 2;
+  }
+}
+@media (vertical-viewport-segments: 2) and (min-width: 600px) {
+  .stage .wave {
+    top: var(--lower-start);
+    height: var(--lower);
+  }
+  .layout fieldset:has(input[name='seed']) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+  .layout fieldset:has(input[name='seed']) > h2:first-child {
+    grid-column: 1;
+    align-self: center;
+  }
+  .layout fieldset select[aria-label='Signal source'] {
+    grid-column: 2/-1;
+  }
+  .layout fieldset > label:has(input[name='seed']),
+  .layout fieldset > label:has(input[name='bits']) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .layout fieldset > label:has(input[name='normalize']) {
+    grid-column: 1/3;
+    align-self: center;
+  }
+  .layout fieldset > .primary {
+    grid-column: 3;
+  }
+  .layout fieldset > h2:not(:first-child) {
+    font-size: 18px;
+  }
+  .layout fieldset > label {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .layout fieldset select,
+  .layout fieldset input {
+    padding-inline: 6px;
+  }
+}

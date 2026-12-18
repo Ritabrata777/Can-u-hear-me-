@@ -126,12 +126,18 @@ export function Hero() {
     }
     resize()
     void init()
-    window.addEventListener('resize', resize)
+    // A hinge can appear without a change to the outer window dimensions.
+    const sizes = new ResizeObserver(() => {
+      resize()
+      ScrollTrigger.refresh()
+    })
+    sizes.observe(canvas)
+    sizes.observe(wave)
     motion.addEventListener('change', init)
     canvas.addEventListener('webglcontextlost', fallback)
     return () => {
       dead = true
-      window.removeEventListener('resize', resize)
+      sizes.disconnect()
       motion.removeEventListener('change', init)
       canvas.removeEventListener('webglcontextlost', fallback)
       trigger?.kill()
@@ -152,7 +158,14 @@ export function Hero() {
         <canvas className="wave" aria-hidden="true" />
         <div className="shadow" />
         <picture>
-          <source media="(max-aspect-ratio: 4/5)" srcSet="/phone.webp" />
+          <source
+            media="(vertical-viewport-segments: 2)"
+            srcSet="/mouse.webp"
+          />
+          <source
+            media="(horizontal-viewport-segments: 2), (max-aspect-ratio: 4/5)"
+            srcSet="/phone.webp"
+          />
           <img className="poster" alt="Optical mouse" src="/mouse.webp" />
         </picture>
         <canvas className="mouse" aria-hidden="true" />

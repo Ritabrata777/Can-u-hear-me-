@@ -10,6 +10,11 @@ export function Trace({
   loss?: boolean
 }) {
   const [at, select] = useState<number | null>(null)
+  function inspect(e: React.PointerEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const fraction = (e.clientX - rect.left) / rect.width
+    select(Math.round(Math.max(0, Math.min(1, fraction)) * (rows.length - 1)))
+  }
   const ys = rows.flatMap((r) => r.slice(1)),
     lo = Math.min(...ys),
     hi = Math.max(...ys)
@@ -55,21 +60,12 @@ export function Trace({
               )
             }
           }}
-          onPointerLeave={() => select(null)}
-          onPointerMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect()
-            select(
-              Math.max(
-                0,
-                Math.min(
-                  rows.length - 1,
-                  Math.round(
-                    ((e.clientX - rect.left) / rect.width) * (rows.length - 1),
-                  ),
-                ),
-              ),
-            )
+          onPointerDown={inspect}
+          onPointerMove={inspect}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') select(null)
           }}
+          onPointerCancel={() => select(null)}
         >
           <svg
             width="100%"
