@@ -1,0 +1,15 @@
+**/__pycache__/
+**/*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+data/
+datasets/
+**/node_modules/
+web/dist/
+previous_versions/
+*.zip
+*.bundle
+*.sqlite*
+*.log

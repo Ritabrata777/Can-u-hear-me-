@@ -227,11 +227,13 @@ export function Header() {
         CUHM
       </a>
       <nav>
-        {['Research', 'Laboratory', 'Experiments', 'About'].map((n) => (
-          <a key={n} href={'#' + n.toLowerCase()}>
-            {n}
-          </a>
-        ))}
+        {['Research', 'Playground', 'Laboratory', 'Experiments', 'About'].map(
+          (n) => (
+            <a key={n} href={'#' + n.toLowerCase()}>
+              {n}
+            </a>
+          ),
+        )}
       </nav>
       <span className="mono">
         <i /> Local prototype

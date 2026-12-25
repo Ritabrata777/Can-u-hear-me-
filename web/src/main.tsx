@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect, useRef, useState } from 'react'
 import { Header, Hero } from './Hero'
+import { MousePlayground } from './MousePlayground'
 import { SignalLab, Studies } from './workspaces'
 import './style.css'
 import './platform.css'
@@ -59,7 +60,7 @@ function Plate() {
   const [src, name, desc] = figures[idx]
   return (
     <article id="figures">
-      <Label n="05">Research figures</Label>
+      <Label n="06">Research figures</Label>
       <div className="gallery">
         {figures.map((f, i) => (
           <button key={f[1]} aria-pressed={i === idx} onClick={() => set(i)}>
@@ -190,20 +191,27 @@ function App() {
             </p>
           </div>
         </article>
+        <article id="playground">
+          <Label n="02">Mouse playground</Label>
+          <h2 className="title">
+            Can your mouse <em>tell a story?</em>
+          </h2>
+          <MousePlayground />
+        </article>
         <article id="laboratory">
-          <Label n="02">Local workspace</Label>
+          <Label n="03">Local workspace</Label>
           <h2 className="title">Signal laboratory</h2>
           <SignalLab />
         </article>
         <article id="experiments">
-          <Label n="03">Synthetic classification</Label>
+          <Label n="04">Synthetic classification</Label>
           <h2 className="title">
             Experiments <em>&amp;</em> privacy
           </h2>
           <Studies />
         </article>
         <article id="method" className="light">
-          <Label n="04">Research methodology</Label>
+          <Label n="05">Research methodology</Label>
           <div className="method">
             <h2 className="title">
               From signal
@@ -225,7 +233,7 @@ function App() {
         </article>
         <Plate />
         <article id="about">
-          <Label n="06">About the project</Label>
+          <Label n="07">About the project</Label>
           <div className="intro">
             <h2 className="title">
               A local <em>research</em>
@@ -249,10 +257,28 @@ function App() {
       </main>
       <footer>
         <div className="links">
-          <a href={repo + '/blob/main/RESEARCH.md'}>Research protocol ↗</a>
-          <a href={repo + '/blob/main/benchmark.json'}>Benchmark data &nearr;</a>
-          <a href={repo}>GitHub ↗</a>
-          <a href={repo + '/blob/main/RESEARCH.md#method-references'}>
+          <a
+            href={repo + '/blob/main/RESEARCH.md'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Research protocol ↗
+          </a>
+          <a
+            href={repo + '/blob/main/benchmark.json'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Benchmark data &nearr;
+          </a>
+          <a href={repo} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a
+            href={repo + '/blob/main/RESEARCH.md#method-references'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Technical references ↗
           </a>
           <a href="#top">Back to top ↑</a>

@@ -1,6 +1,7 @@
 """Loopback only. Serve the compiled UI or use the Vite development proxy."""
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -16,9 +17,22 @@ from .dataset import LIMIT, decode, manifest
 from .dsp import Settings, analyze
 from .study import Study, run
 from .report import report
+from .knock_routes import knock_events_ws, manager as knock_manager, router as knock_router
 
 log = logging.getLogger("uvicorn.error")
 origins = {f"http://{host}:{port}" for host in ("localhost", "127.0.0.1") for port in (5173, 8000)}
+if space_host := os.getenv("SPACE_HOST", "").strip():
+    origins.add(f"https://{space_host}")
+for extra in os.getenv("CAN_U_HEAR_ME_ALLOWED_ORIGINS", "").split(","):
+    if extra.strip():
+        origins.add(extra.strip())
+allowed_hosts = [
+    h.strip()
+    for h in os.getenv("CAN_U_HEAR_ME_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
+    if h.strip()
+]
+if space_host and "*" not in allowed_hosts and space_host not in allowed_hosts:
+    allowed_hosts.append(space_host)
 jobs: set[asyncio.Task] = set()
 
 
@@ -26,12 +40,13 @@ jobs: set[asyncio.Task] = set()
 async def lifespan(app: FastAPI):
     store.init()
     yield
+    knock_manager.reset()
     if jobs:
         await asyncio.gather(*jobs, return_exceptions=True)
 
 
 app = FastAPI(title="can u hear me?", version="0.1", lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 base = "/api/v1"
 
 
@@ -40,7 +55,7 @@ async def guard(request: Request, call_next):
     origin = request.headers.get("origin")
     if origin and origin not in origins:
         return JSONResponse({"detail": "Origin rejected"}, 403)
-    if request.method == "POST" and request.headers.get("content-type", "").split(";")[0] not in (
+    if request.method == "POST" and request.headers.get("content-type", "").split(";")[0].strip().lower() not in (
             "application/json", "audio/wav"):
         return JSONResponse({"detail": "Expected JSON or WAV"}, 415)
     response = await call_next(request)
@@ -155,6 +170,14 @@ async def events(socket: WebSocket, uid: str):
             await asyncio.sleep(.75)
     except WebSocketDisconnect:
         return
+
+
+app.include_router(knock_router, prefix=base)
+
+
+@app.websocket(base + "/knock/events")
+async def knock_events(socket: WebSocket):
+    await knock_events_ws(socket, origins)
 
 
 dist = Path(__file__).resolve().parents[1] / "web" / "dist"
