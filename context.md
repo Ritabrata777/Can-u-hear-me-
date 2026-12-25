@@ -135,7 +135,7 @@ can u hear me/
 ├── README.md                       # Setup, quick start, API summary, verification instructions
 ├── RESEARCH.md                     # Protocol CUHM 0.1 specification, formulas, reference results
 ├── can_u_hear_me_research_plan.md  # Historical Phase 1-2 feasibility & design proposal (partially superseded)
-├── Can_U_Hear_Me_Preprint_2026.pdf # 6-page technical report / preprint summarizing Protocol CUHM 0.1
+├── Can_U_Hear_Me_Preprint_2026.pdf # 6-page technical report / preprint (also on ResearchGate: publication/419758576)
 ├── benchmark.json                  # GENERATED: Machine-readable 3-seed benchmark output (via `reproduce.py`)
 ├── reproduce.py                    # CLI script regenerating `benchmark.json` for seeds 1729, 1730, 1731
 ├── requirements.txt                # Python package lower/upper constraints

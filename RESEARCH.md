@@ -147,6 +147,7 @@ Only synthetic families participate in modeling and saved research reports. The 
 
 ## Method references
 
+* [Majumdar (2026), Can U Hear Me? Preprint on ResearchGate](https://www.researchgate.net/publication/419758576_Can_U_Hear_Me_Evaluating_Temporal_Energy_Summaries_for_Event_Utility_and_Carrier-Band_Disclosure_in_Synthetic_Sensor_Signals). Technical report and Protocol CUHM 0.1 summary.
 * [Fakih et al. (2025), Invisible Ears at Your Fingertips](https://arxiv.org/abs/2509.13581v2). Motivation and scope distinction.
 * [AICPS, Mic-E-Mouse](https://github.com/AICPS/Mic-E-Mouse). Reference experiment organization.
 * [SciPy signal processing](https://docs.scipy.org/doc/scipy/reference/signal.html). Numerical routine definitions.

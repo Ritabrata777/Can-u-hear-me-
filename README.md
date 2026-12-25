@@ -8,7 +8,7 @@ A local workstation for signal processing, synthetic classification and privacy 
 
 Across three generator seeds, logistic regression counted bursts with 100% balanced accuracy using 40 RMS values per clip. Frequency-band accuracy fell from 100% with pooled spectra to 50.0% through 55.0% with RMS. Each run used 180 held-out synthetic families. These measurements cannot establish privacy for real recordings.
 
-[Results and uncertainty](RESEARCH.md#reference-results) · [Machine-readable scores](benchmark.json) · [Original proposal](can_u_hear_me_research_plan.md)
+[Results and uncertainty](RESEARCH.md#reference-results) · [Machine-readable scores](benchmark.json) · [Original proposal](can_u_hear_me_research_plan.md) · [Preprint (ResearchGate)](https://www.researchgate.net/publication/419758576_Can_U_Hear_Me_Evaluating_Temporal_Energy_Summaries_for_Event_Utility_and_Carrier-Band_Disclosure_in_Synthetic_Sensor_Signals)
 
 ## Research figures
 

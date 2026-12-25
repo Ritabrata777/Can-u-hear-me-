@@ -11,6 +11,8 @@ import timing from '../../figures/burst_timing.png'
 import spectrum from '../../figures/frequency.png'
 
 const repo = 'https://github.com/Ritabrata777/Can-u-hear-me-'
+const preprint =
+  'https://www.researchgate.net/publication/419758576_Can_U_Hear_Me_Evaluating_Temporal_Energy_Summaries_for_Event_Utility_and_Carrier-Band_Disclosure_in_Synthetic_Sensor_Signals'
 const figures = [
   [
     errorPlot,
@@ -273,6 +275,9 @@ function App() {
           </a>
           <a href={repo} target="_blank" rel="noopener noreferrer">
             GitHub ↗
+          </a>
+          <a href={preprint} target="_blank" rel="noopener noreferrer">
+            ResearchGate ↗
           </a>
           <a
             href={repo + '/blob/main/RESEARCH.md#method-references'}
