@@ -100,7 +100,8 @@ can u hear me/
 │   ├── vite.config.ts              # Vite dev server (127.0.0.1:5173) & `/api` proxy to :8000
 │   ├── public/
 │   │   ├── mouse.webp              # Static/fallback optical mouse image (52 KB)
-│   │   └── phone.webp              # Portrait/foldable fallback image (49 KB)
+│   │   ├── phone.webp              # Portrait/foldable fallback image (49 KB)
+│   │   └── og-preview.png          # 1200x630 Open Graph / Twitter link preview card
 │   ├── src/
 │   │   ├── main.tsx                # Root React App, Research/Playground/Lab/Studies/Method/Figures/About, footer
 │   │   ├── Hero.tsx                # Sticky header, IntersectionObserver nav, GSAP ScrollTrigger 3D hero
@@ -135,7 +136,7 @@ can u hear me/
 ├── README.md                       # Setup, quick start, API summary, verification instructions
 ├── RESEARCH.md                     # Protocol CUHM 0.1 specification, formulas, reference results
 ├── can_u_hear_me_research_plan.md  # Historical Phase 1-2 feasibility & design proposal (partially superseded)
-├── Can_U_Hear_Me_Preprint_2026.pdf # 6-page technical report / preprint (also on ResearchGate: publication/419758576)
+├── Can_U_Hear_Me_Preprint_2026.pdf # 6-page technical report / preprint summarizing Protocol CUHM 0.1
 ├── benchmark.json                  # GENERATED: Machine-readable 3-seed benchmark output (via `reproduce.py`)
 ├── reproduce.py                    # CLI script regenerating `benchmark.json` for seeds 1729, 1730, 1731
 ├── requirements.txt                # Python package lower/upper constraints
