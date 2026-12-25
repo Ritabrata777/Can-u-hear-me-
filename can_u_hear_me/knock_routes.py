@@ -60,7 +60,6 @@ class KnockLabManager:
         self.sim_packets: deque[RawMotionPacket] = deque(maxlen=20000)
         self._sim_packet_count = 0
         self._last_tick_ns: int = 0
-        self._ticker_task: asyncio.Task | None = None
 
     def list_devices(self) -> dict:
         devs = self.backend.enumerate_devices()

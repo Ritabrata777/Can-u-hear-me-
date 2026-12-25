@@ -1,17 +1,37 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 .env
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
 node_modules/
 dist/
+*.tsbuildinfo
+
+# Local runtime state & logs
 data/
+*.sqlite*
+*.log
+*.npz
+
+# Local audio & personal notes (MS01 release WAVs remain tracked)
 *.wav
 !datasets/**/*.wav
-*.sqlite*
-*.npz
-*.tsbuildinfo
+context.md
+
+# Local archives & snapshots
 *.zip
 *.bundle
 previous_versions/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

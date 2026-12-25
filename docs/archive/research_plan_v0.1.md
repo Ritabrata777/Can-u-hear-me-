@@ -1,3 +1,5 @@
+> **Historical Design Proposal (Phase 1–2):** Written on December 17, 2026 prior to implementation. Several proposed dependencies (SQLAlchemy, Alembic, pandas, Jinja2, Tailwind CSS, Recharts, Ruff, mypy, Playwright) were intentionally simplified in the shipped application. See [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) and [README.md](../../README.md) for the actual implementation.
+
 # can u hear me? | Feasibility and architecture
 
 17 December 2026 · Design baseline 0.1 · Phases 1 and 2

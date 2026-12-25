@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark, or corpus, please cite it as below."
+title: "Can U Hear Me? Evaluating Temporal Energy Summaries for Event Utility and Carrier-Band Disclosure in Synthetic Sensor Signals"
+version: "0.1.0"
+date-released: 2026-12-23
+authors:
+  - family-names: "Majumdar"
+    given-names: "Ritabrata"
+repository-code: "https://github.com/Ritabrata777/Can-u-hear-me-"
+url: "https://www.researchgate.net/publication/419758576_Can_U_Hear_Me_Evaluating_Temporal_Energy_Summaries_for_Event_Utility_and_Carrier-Band_Disclosure_in_Synthetic_Sensor_Signals"
+license: "MIT"
+keywords:
+  - "signal processing"
+  - "side-channel privacy"
+  - "temporal RMS pooling"
+  - "synthetic benchmark"
+  - "FastAPI"
+  - "React"
